@@ -19,4 +19,9 @@ public class GlobalExceptionHandler {
         //here no bad request , instead not Found error
         return ResponseEntity.notFound().build();
     }
+
+    @ExceptionHandler(RuntimeException.class)
+    public ResponseEntity<String> handleSNumberFormatException(RuntimeException e){
+        return ResponseEntity.internalServerError().body(e.getMessage());
+    }
 }

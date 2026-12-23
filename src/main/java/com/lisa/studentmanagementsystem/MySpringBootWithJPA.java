@@ -6,8 +6,6 @@ import org.springframework.boot.autoconfigure.domain.EntityScan;
 import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 
 @SpringBootApplication
-@EnableJpaRepositories(escapeCharacter = '*')
-@EntityScan(basePackages = "com.lisa.myspringbootwithjpa.model")
 //@EnableTransactionManagement
 public class MySpringBootWithJPA {
 

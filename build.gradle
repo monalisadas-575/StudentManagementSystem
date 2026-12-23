@@ -2,6 +2,7 @@ plugins {
     id 'java-library'
 	id 'org.springframework.boot' version '3.4.5'
 	id 'io.spring.dependency-management' version '1.1.7'
+	id 'jacoco'
 }
 
 
@@ -60,5 +61,22 @@ dependencies {
 
 tasks.named('test') {
 	useJUnitPlatform()
+}
+
+
+jacoco {
+	toolVersion = "0.8.12"
+}
+
+test {
+	finalizedBy jacocoTestReport // Automatically generates report after running tests
+}
+
+jacocoTestReport {
+	dependsOn test // Specifies that tests must run first
+	reports {
+		xml.required = true
+		html.required = true
+	}
 }
 

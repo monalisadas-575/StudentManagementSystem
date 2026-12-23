@@ -47,7 +47,7 @@ public class MyStudentService {
     }
 
     @Transactional
-    public void addSingleStudent(PostStudentRequestDTO POSTStudentRequestDTO) {
+    public void addSingleStudent(PostStudentRequestDTO POSTStudentRequestDTO) throws NumberFormatException{
         logger.info("Inside the addSingleStudent()");
         logger.debug("Entered into addSingleStudent() with requestDTO as {}", POSTStudentRequestDTO);
         Student student = createStudentFromStudentDTO(POSTStudentRequestDTO);
@@ -67,6 +67,7 @@ public class MyStudentService {
         myStudentRepository.save(student);
         studentProducer.produceMessageForAddStudent("addstudent-out-0", student);
     }
+
     @Transactional
     public void addMultipleStudent(List<PostStudentRequestDTO> studentrequestDTOs) {
         logger.info("Inside the addMultipleStudent()");
@@ -142,6 +143,7 @@ public class MyStudentService {
                 .map(x -> objectMapper.convertValue(x, GetStudentResponseDTO.class))
                 .toList();
     }
+
     @Transactional
     public Student updateSingleStudent(Student student) {
         logger.info("Inside the updateSingleStudent");
@@ -190,7 +192,7 @@ public class MyStudentService {
         return response;
     }
 
-    @Transactional(rollbackFor = {CourseNotFoundException.class,StudentNotFoundException.class})
+    @Transactional(rollbackFor = {CourseNotFoundException.class, StudentNotFoundException.class})
     public Student updateSingleStudentWithTutoriaCourseDetail(String rollId, String courseName, CourseCategory category) {
 
         Student student = myStudentRepository.findByNameOrRollId(null, rollId);

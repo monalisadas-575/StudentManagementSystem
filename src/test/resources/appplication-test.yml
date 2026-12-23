@@ -1,4 +1,9 @@
 spring:
-  data:
-    mongodb:
-      uri: mongodb://localhost:27017/mySpringBootPractise
+  datasource:
+    url: jdbc:mysql://localhost:3306/my_database
+    username: my_user
+    password: my_password
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: update

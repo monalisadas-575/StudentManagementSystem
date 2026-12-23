@@ -7,6 +7,7 @@ import com.lisa.studentmanagementsystem.service.MyStudentService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -29,8 +30,8 @@ public class MyStudentController {
             @ApiResponse(responseCode = "200",description = "Success"),
             @ApiResponse(responseCode = "400",description = "Bad Request"),
             @ApiResponse(responseCode = "500",description = "Internal Server Error") })
-    public void addSingleStudent(@RequestBody PostStudentRequestDTO POSTStudentRequestDTO){
-        myStudentService.addSingleStudent(POSTStudentRequestDTO);
+    public void addSingleStudent(@RequestBody @Valid PostStudentRequestDTO postStudentRequestDTO){
+        myStudentService.addSingleStudent(postStudentRequestDTO);
     }
 
     @Operation(summary = "Circular Exception in Bidirectional Mapping + @JsonManagedReference + @JsonBackReference",
